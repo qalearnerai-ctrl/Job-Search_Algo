@@ -10,15 +10,18 @@
     "eject": "react-scripts eject"
   },
   "dependencies": {
+    "axios": "^0.21.1",
     "react": "^17.0.2",
     "react-dom": "^17.0.2",
-    "react-scripts": "4.0.3",
-    "axios": "^0.21.1"
+    "react-router-dom": "^5.3.4",
+    "react-scripts": "4.0.3"
   },
   "devDependencies": {
-    "typescript": "^4.1.2",
     "@types/react": "^17.0.2",
-    "@types/react-dom": "^17.0.2"
+    "@types/react-dom": "^17.0.2",
+    "@types/react-router-dom": "^5.3.3",
+    "serve": "^14.2.8",
+    "typescript": "^4.1.2"
   },
   "keywords": [
     "job",
@@ -28,5 +31,17 @@
     "advice"
   ],
   "author": "Your Name",
-  "license": "MIT"
+  "license": "MIT",
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
 }

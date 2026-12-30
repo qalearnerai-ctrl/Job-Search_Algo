@@ -1,0 +1,9 @@
+node_modules/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+job-search-platform/
+.DS_Store
+Thumbs.db

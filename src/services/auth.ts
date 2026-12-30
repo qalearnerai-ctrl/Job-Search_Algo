@@ -1,21 +1,34 @@
 import axios from 'axios';
 
-const API_URL = 'https://api.example.com'; // Replace with your actual API URL
+const API_URL = 'http://localhost:3001/api/auth';
 
-export const loginUser = async (email: string, password: string) => {
-    try {
-        const response = await axios.post(`${API_URL}/auth/login`, { email, password });
-        return response.data;
-    } catch (error) {
-        throw new Error('Login failed. Please check your credentials.');
-    }
+export interface AuthUser {
+  id: string;
+  name: string;
+  email: string;
+  role: 'USER' | 'ADMIN';
+}
+
+export interface AuthResult {
+  user: AuthUser;
+  accessToken: string;
+}
+
+export const loginUser = async (email: string, password: string): Promise<AuthResult> => {
+  const response = await axios.post(`${API_URL}/login`, { email, password }, { withCredentials: true });
+  return response.data.data;
 };
 
-export const registerUser = async (name: string, email: string, password: string) => {
-    try {
-        const response = await axios.post(`${API_URL}/auth/register`, { name, email, password });
-        return response.data;
-    } catch (error) {
-        throw new Error('Registration failed. Please try again.');
-    }
+export const registerUser = async (name: string, email: string, password: string): Promise<AuthResult> => {
+  const response = await axios.post(`${API_URL}/register`, { name, email, password }, { withCredentials: true });
+  return response.data.data;
+};
+
+export const refreshSession = async (): Promise<AuthResult> => {
+  const response = await axios.post(`${API_URL}/refresh`, {}, { withCredentials: true });
+  return response.data.data;
+};
+
+export const logoutUser = async (): Promise<void> => {
+  await axios.post(`${API_URL}/logout`, {}, { withCredentials: true });
 };
